@@ -1,0 +1,14 @@
+{
+  "name": "strata-short-bench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "hyperframes check --json",
+    "lint": "hyperframes lint --json",
+    "snapshot": "hyperframes snapshot --at 5,15,27,38",
+    "render": "hyperframes render --quality looks -o out/short.mp4"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.80"
+  }
+}

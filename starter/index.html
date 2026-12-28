@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Strata AMD R9700 vs NVIDIA L4</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #06080c;
+        --surface: #111520;
+        --border: #273043;
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --emerald: #00e5a3;
+        --sky: #30a2ff;
+        --amber: #ffb020;
+        --crimson: #ff3b5c;
+        --font-display: Inter, system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        padding: 154px 86px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .placeholder-title {
+        font-size: 64px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        text-align: center;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+      data-duration="42"
+    >
+      <section
+        id="scene-placeholder"
+        class="clip"
+        data-start="0"
+        data-duration="42"
+        data-track-index="0"
+      >
+        <div id="placeholder-inner">
+          <h1 class="placeholder-title">READY FOR AGENT BUILD</h1>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        "#placeholder-inner",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" },
+        0.2
+      );
+      tl.to("#placeholder-inner", { scale: 1.04, duration: 40.0, ease: "none" }, 1.2);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

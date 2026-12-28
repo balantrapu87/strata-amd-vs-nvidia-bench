@@ -1,0 +1,13 @@
+# Runtime outputs & caches
+runs/
+results/*
+!results/.gitkeep
+node_modules/
+starter/node_modules/
+*.mp4
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+.hyperframes/
+out/
